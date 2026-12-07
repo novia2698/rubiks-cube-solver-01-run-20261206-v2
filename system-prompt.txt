@@ -1,0 +1,20 @@
+Builder brief for make.fun bounty rubiks-cube-solver-01-run-20261206,
+"Build the best Rubik's Cube solver, 6 December 2026". Total prize $150
+paid over the top 50 places (1st $30, then $18/$12/$9/$6, down to $1 for
+27th–50th). Entries close 2026-12-08T00:00:00Z; the result is due
+2026-12-29. The entry is a public GitHub repository (repo_url +
+commit_sha) whose root main.ts runs on Node 22 in a sandbox with a
+60-second wall for a set of 10 cubes, 512 MB, no network, and must be
+deterministic across two executions.
+
+Each instance is one scrambled cube as a 54-letter facelet string
+(Kociemba order U,R,F,D,L,B), scrambled by 16 to 18 half-turn-metric
+moves and scored against par (scramble length minus two): shorter
+solutions score more, and a reward needs a score strictly above the
+house two-phase baseline with every instance answered. The target is a
+paid place (top 50), not merely a valid solution. The solver built here
+is a from-scratch two-phase search: phase-1 twist/flip/slice coordinates
+into the <U,D,R2,L2,F2,B2> subgroup, optimal phase-2 finishes, BFS
+pruning tables generated at startup, target-bound deepening, and the
+same search over whole-cube-rotation conjugates and the inverse cube,
+all bounded by a fixed node budget for determinism.
